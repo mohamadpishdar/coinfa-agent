@@ -53,7 +53,7 @@ def send(posts_file: str) -> None:
                 raise RuntimeError(f"unexpected image url {url}")
             with open(out, "rb") as f:
                 _call("sendPhoto", data={"chat_id": config.TELEGRAM_CHAT_ID,
-                                         "caption": f"📰 {p['headline']}\n🔗 {p.get('link', '')}"[:1024]},
+                                         "caption": f"📰 {p['headline']}"[:1024]},
                       files={"photo": f})
             kb = {"inline_keyboard": [[
                 {"text": "✅ تأیید و انتشار", "callback_data": f"ok:{key}"},
